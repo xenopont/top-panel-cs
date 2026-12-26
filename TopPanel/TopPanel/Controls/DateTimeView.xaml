@@ -1,0 +1,8 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="TopPanel.Controls.DateTimeView">
+    <TextBlock
+        x:Name="DateTimeTextBlock"
+        VerticalAlignment="Center">2023-11-23 08:14</TextBlock>
+</UserControl>

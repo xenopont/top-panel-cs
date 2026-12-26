@@ -1,0 +1,42 @@
+﻿using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using Windows.Graphics;
+
+// To learn more about WinUI, the WinUI project structure,
+// and more about our project templates, see: http://aka.ms/winui-project-info.
+
+namespace TopPanel
+{
+    /// <summary>
+    /// The application window. This hosts a Frame that displays pages. Add your
+    /// UI and logic to MainPage.xaml / MainPage.xaml.cs instead of here so you
+    /// can use Page features such as navigation events and the Loaded lifecycle.
+    /// </summary>
+    public sealed partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+            AppWindow.SetIcon("Assets/AppIcon.ico");
+
+            var presenter = (OverlappedPresenter)AppWindow.Presenter;
+            presenter.IsResizable = false;
+            presenter.IsMinimizable = false;
+            presenter.IsMaximizable = false;
+            presenter.SetBorderAndTitleBar(false, false);
+
+            RootGrid.Loaded += RootGrid_Loaded;
+        }
+
+        private void RootGrid_Loaded(object sender, RoutedEventArgs e)
+        {
+            RootGrid.Loaded -= RootGrid_Loaded;
+
+            var display = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
+            var bounds = display.OuterBounds;
+            var height = (int)Math.Round(32 * RootGrid.XamlRoot.RasterizationScale);
+
+            AppWindow.MoveAndResize(new RectInt32(bounds.X, bounds.Y, bounds.Width, height));
+        }
+    }
+}

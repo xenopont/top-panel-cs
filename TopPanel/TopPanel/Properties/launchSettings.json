@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "TopPanel (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "TopPanel (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
